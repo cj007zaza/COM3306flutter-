@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("dart-tutor-color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (_) {}
+  </script>
+  <title>ติวสอบกลางภาค Dart | สรุปเนื้อหา &amp; ฝึกบล็อกโค้ด</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">Dart</span>
+        <div>
+          <h1 class="brand-title">ติวสอบกลางภาคภาษา Dart</h1>
+          <p class="brand-subtitle">สรุปเนื้อหาพื้นฐาน &bull; ฝึกเข้าใจโค้ดแบบบล็อกลากวาง</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="progress-pill" aria-label="ความคืบหน้าแบบฝึกหัด">
+          <span class="progress-label">ผ่านแล้ว</span>
+          <strong id="global-progress-text">0 / 11</strong>
+          <div class="progress-track" aria-hidden="true">
+            <div id="global-progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="สลับโหมดสีหน้าเว็บ"
+        >
+          <span class="theme-icon-light" aria-hidden="true">&#9728;&#65039;</span>
+          <span class="theme-icon-dark" aria-hidden="true">&#127769;</span>
+          <span class="theme-text-light">โหมดมืด</span>
+          <span class="theme-text-dark">โหมดสว่าง</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-wrap" aria-label="โหมดการเรียนรู้">
+      <div class="tablist" role="tablist" aria-label="หมวดหมู่หลัก">
+        <button
+          type="button"
+          role="tab"
+          id="tab-lessons"
+          aria-selected="true"
+          tabindex="0"
+        >
+          <span aria-hidden="true">&#128214;</span>
+          <span>เนื้อหาพื้นฐาน Dart</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-blocks"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span aria-hidden="true">&#129513;</span>
+          <span>ฝึกบล็อกโค้ด (ลากวาง)</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-midterm"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span aria-hidden="true">&#128221;</span>
+          <span>เก็งสอบกลางภาค 3 ตอน</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-labs"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span aria-hidden="true">&#128187;</span>
+          <span>รวมงาน &amp; สอบปฏิบัติ</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-container">
+    <!-- Panel 1: Lessons -->
+    <section
+      id="panel-lessons"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-lessons"
+      tabindex="0"
+    >
+      <div class="lessons-layout">
+        <aside class="sidebar-card" aria-label="หัวข้อบทเรียน">
+          <h2 class="sidebar-heading">บทเรียนทั้งหมด (5 บท)</h2>
+          <ul id="lesson-nav-list" class="lesson-nav-list"></ul>
+        </aside>
+
+        <article id="lesson-content" class="lesson-card" aria-live="polite"></article>
+      </div>
+    </section>
+
+    <!-- Panel 2: Drag & Drop Block Coding -->
+    <section
+      id="panel-blocks"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-blocks"
+      hidden
+    >
+      <div class="blocks-layout">
+        <aside class="sidebar-card" aria-label="รายการด่านฝึกหัด">
+          <div class="sidebar-header-row">
+            <h2 class="sidebar-heading">แบบฝึกหัด (11 ข้อ)</h2>
+            <button type="button" id="reset-all-progress" class="btn-ghost-sm">ล้างสถิติ</button>
+          </div>
+          <ul id="exercise-nav-list" class="exercise-nav-list"></ul>
+        </aside>
+
+        <section class="workspace-card" aria-label="พื้นที่ฝึกต่อบล็อกโค้ด">
+          <div class="exercise-header">
+            <div>
+              <div class="exercise-meta">
+                <span id="ex-badge" class="badge">ข้อที่ 1</span>
+                <span id="ex-topic" class="topic-chip"></span>
+                <span id="ex-solved-badge" class="solved-badge" hidden>&#10004; ผ่านแล้ว</span>
+              </div>
+              <h2 id="ex-title" class="ex-title"></h2>
+              <p id="ex-desc" class="ex-desc"></p>
+            </div>
+            <div class="ex-expected-box">
+              <span class="expected-label">ผลลัพธ์ที่ต้องการ (Output)</span>
+              <pre id="ex-expected-output" class="code-surface expected-pre"></pre>
+            </div>
+          </div>
+
+          <div class="dnd-instructions">
+            <strong>วิธีเล่น:</strong> ลากบล็อกโค้ดจาก <em>คลังบล็อก</em> ไปวางใน <em>พื้นที่เขียนโค้ด</em> (หรือคลิกที่บล็อกเพื่อย้ายอัตโนมัติ) &bull; สลับตำแหน่งด้วยปุ่มลูกศร <code>&uarr;</code> <code>&darr;</code> หรือลากจัดลำดับใหม่ได้
+          </div>
+
+          <div class="dnd-grid">
+            <!-- Bank -->
+            <div class="dnd-column">
+              <div class="column-header">
+                <h3>คลังบล็อกโค้ด</h3>
+                <span id="bank-count" class="count-pill">0 บล็อก</span>
+              </div>
+              <div
+                id="block-bank"
+                class="drop-zone bank-zone code-surface"
+                data-zone="bank"
+                aria-label="คลังบล็อกโค้ด"
+              ></div>
+            </div>
+
+            <!-- Target Code Workspace -->
+            <div class="dnd-column">
+              <div class="column-header">
+                <h3>พื้นที่เรียงโค้ด (<code>main.dart</code>)</h3>
+                <span id="target-count" class="count-pill">0 บรรทัด</span>
+              </div>
+              <div
+                id="block-target"
+                class="drop-zone target-zone code-surface"
+                data-zone="target"
+                aria-label="พื้นที่วางบล็อกโค้ดเพื่อเรียงลำดับ"
+              ></div>
+            </div>
+          </div>
+
+          <div class="workspace-controls">
+            <div class="controls-left">
+              <button type="button" id="btn-check" class="btn-primary">ตรวจคำตอบ</button>
+              <button type="button" id="btn-hint" class="btn-secondary">ดูคำใบ้</button>
+              <button type="button" id="btn-solution" class="btn-secondary">แสดงเฉลย</button>
+              <button type="button" id="btn-reset" class="btn-ghost">เริ่มข้อนี้ใหม่</button>
+            </div>
+            <div class="controls-right">
+              <button type="button" id="btn-prev-ex" class="btn-ghost">&larr; ข้อก่อนหน้า</button>
+              <button type="button" id="btn-next-ex" class="btn-secondary">ข้อถัดไป &rarr;</button>
+            </div>
+          </div>
+
+          <div id="ex-feedback" class="feedback-box" hidden aria-live="polite"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Panel 3: Midterm Prep -->
+    <section
+      id="panel-midterm"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-midterm"
+      hidden
+    >
+      <div id="midterm-content" class="midterm-grid"></div>
+    </section>
+
+    <!-- Panel 4: Class Labs & Practical Exam -->
+    <section
+      id="panel-labs"
+      class="tab-panel"
+      role="tabpanel"
+      aria-labelledby="tab-labs"
+      hidden
+    >
+      <div id="labs-content"></div>
+    </section>
+  </main>
+
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
