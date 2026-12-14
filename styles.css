@@ -230,7 +230,13 @@ body.is-dragging * {
   display: flex;
   gap: 0.35rem;
   overflow-x: auto;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tablist::-webkit-scrollbar {
+  display: none;
 }
 
 [role="tab"] {
@@ -270,7 +276,7 @@ body.is-dragging * {
 .main-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 1.25rem;
+  padding: 1.25rem max(1.25rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
 }
 
 .lessons-layout,
@@ -285,6 +291,28 @@ body.is-dragging * {
   .lessons-layout,
   .blocks-layout {
     grid-template-columns: 1fr;
+  }
+
+  .sidebar-card {
+    padding: 0.85rem;
+  }
+
+  .lesson-nav-list,
+  .exercise-nav-list {
+    flex-direction: row !important;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+
+  .lesson-nav-list .nav-item-btn,
+  .exercise-nav-list .nav-item-btn {
+    width: auto;
+    white-space: nowrap;
+    flex: none;
+    scroll-snap-align: start;
+    border: 1px solid var(--border-color);
   }
 }
 
@@ -956,7 +984,7 @@ button:disabled {
 /* Midterm Prep Grid */
 .midterm-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
 }
 
@@ -1029,7 +1057,7 @@ button:disabled {
 
 .labs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 1.25rem;
 }
 
@@ -1067,6 +1095,78 @@ button:disabled {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+@media (pointer: coarse) {
+  .drag-handle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .mini-btn {
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    padding: 0.75rem 1rem 0.5rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.78rem;
+  }
+
+  .main-container {
+    padding: 0.85rem;
+  }
+
+  .lesson-card,
+  .workspace-card,
+  .midterm-card,
+  .lab-card {
+    padding: 1rem;
+  }
+
+  .drop-zone {
+    min-height: 210px;
+    padding: 0.6rem;
+  }
+
+  .code-block-item {
+    padding: 0.45rem 0.5rem;
+    gap: 0.4rem;
+  }
+
+  .code-block-item.is-indent-1 {
+    margin-left: 0.7rem;
+  }
+
+  .code-block-item.is-indent-2 {
+    margin-left: 1.4rem;
+  }
+
+  .code-block-item.is-indent-3 {
+    margin-left: 2.1rem;
+  }
+
+  .block-code-btn {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.8rem;
+  }
+
+  .workspace-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .controls-left,
+  .controls-right {
+    justify-content: space-between;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

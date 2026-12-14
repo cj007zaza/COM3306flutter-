@@ -515,7 +515,8 @@
 
   function cleanupDrag() {
     if (!activeDrag) return;
-    const { item, ghost, indicator, handle, pointerId, onKeyDown } = activeDrag;
+    const { item, ghost, indicator, handle, pointerId, onKeyDown, rafId } = activeDrag;
+    if (rafId) cancelAnimationFrame(rafId);
     document.body.classList.remove("is-dragging");
     item.classList.remove("is-dragging-source");
     ghost.remove();
@@ -559,6 +560,8 @@
 
       let currentZone = null;
       let currentRef = null;
+      let lastX = e.clientX;
+      let lastY = e.clientY;
 
       function onKeyDown(ev) {
         if (ev.key === "Escape") {
@@ -577,8 +580,27 @@
         pointerId: e.pointerId,
         offsetX,
         offsetY,
-        onKeyDown
+        onKeyDown,
+        rafId: 0
       };
+
+      function autoScrollLoop() {
+        if (!activeDrag) return;
+        const edge = 76;
+        const maxSpeed = 12;
+        let dy = 0;
+        if (lastY < edge) {
+          dy = -Math.ceil(((edge - lastY) / edge) * maxSpeed);
+        } else if (lastY > window.innerHeight - edge) {
+          dy = Math.ceil(((lastY - (window.innerHeight - edge)) / edge) * maxSpeed);
+        }
+        if (dy !== 0) {
+          window.scrollBy(0, dy);
+          updatePosition(lastX, lastY);
+        }
+        activeDrag.rafId = requestAnimationFrame(autoScrollLoop);
+      }
+      activeDrag.rafId = requestAnimationFrame(autoScrollLoop);
 
       function updatePosition(clientX, clientY) {
         ghost.style.left = `${clientX - offsetX}px`;
@@ -606,7 +628,9 @@
 
       function onPointerMove(ev) {
         if (!activeDrag || ev.pointerId !== activeDrag.pointerId) return;
-        updatePosition(ev.clientX, ev.clientY);
+        lastX = ev.clientX;
+        lastY = ev.clientY;
+        updatePosition(lastX, lastY);
       }
 
       function finishDrag(ev) {
