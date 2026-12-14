@@ -1097,6 +1097,23 @@ button:disabled {
   font-size: 0.9rem;
 }
 
+.lab-output-box {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--code-border);
+  background: var(--code-bg);
+  color-scheme: only dark;
+}
+
+.lab-output-bar {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--code-bg-elevated);
+  color: #4ade80;
+  border-bottom: 1px solid var(--code-border);
+}
+
 @media (pointer: coarse) {
   .drag-handle {
     width: 38px;

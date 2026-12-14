@@ -589,6 +589,19 @@ const CLASS_LABS = [
     title: "shop.dart — ร้านค้าซื้อ 4 แถมชิ้นที่ถูกที่สุด",
     description: "รับรหัสสินค้าและราคา 4 ชิ้น รวมราคาทั้งหมด หาสินค้าที่ราคาถูกที่สุดเป็นของแถม/ส่วนลด และคำนวณราคาสุทธิ",
     relatedExerciseId: "ex11",
+    output: `รหัสสินค้า : z
+ราคาสินค้า : 10
+รหัสสินค้า : x
+ราคาสินค้า : 20
+รหัสสินค้า : c
+ราคาสินค้า : 30
+รหัสสินค้า : v
+ราคาสินค้า : 10
+_________________
+ราคารวม : 70
+ได้รับสินค้า : z ฟรี 
+ได้ส่วนลด : 10 บาท
+ราคาที่หักส่วนลด : 60`,
     code: `import 'dart:io';
 
 main() {
@@ -624,6 +637,12 @@ main() {
     badge: "งานที่ 2 - ข้อ 1",
     title: "01.dart — วนรอบแสดงตัวเลข 1 ถึง N",
     description: "รับค่า N จากคีย์บอร์ด แล้วใช้ for loop แสดงค่า N = 1 ถึง N",
+    output: `Enter N : 5
+ N = 1
+ N = 2
+ N = 3
+ N = 4
+ N = 5`,
     code: `import 'dart:io';
 
 main() {
@@ -640,6 +659,10 @@ main() {
     badge: "งานที่ 2 - ข้อ 2",
     title: "02.dart — วนรอบแสดงเลขคู่ 1 ถึง N",
     description: "รับค่า N แล้วใช้เงื่อนไข i % 2 == 0 เพื่อพิมพ์เฉพาะเลขคู่",
+    output: `Enter N : 6
+ N = 2
+ N = 4
+ N = 6`,
     code: `import 'dart:io';
 
 main() {
@@ -658,6 +681,8 @@ main() {
     badge: "งานที่ 2 - ข้อ 3",
     title: "03.dart — นับจำนวนเลขที่หาร 7 ลงตัว",
     description: "นับจำนวนตัวเลขตั้งแต่ 1 ถึง N ที่หารด้วย 7 ลงตัว (i % 7 == 0)",
+    output: `Enter N : 25
+ จำนวนที่หาร 7 ลงตัว = 3`,
     code: `import 'dart:io';
 
 main() {
@@ -679,6 +704,12 @@ main() {
     badge: "งานที่ 2 - ข้อ 4",
     title: "04.dart — รับเลข 10 ค่า หา Max และ Min",
     description: "รับตัวเลขตัวแรกเป็นค่าเริ่มต้นของ maxVal และ minVal แล้ววนรับอีก 9 ครั้งเพื่อเปรียบเทียบ",
+    output: `กรุณากรอกตัวเลขที่ 1: 12
+... (กรอกครบ 10 ตัว)
+กรุณากรอกตัวเลขที่ 10: 60
+-----------------------------------------
+ค่ามากที่สุด (Max): 90
+ค่าน้อยที่สุด (Min): 2`,
     code: `import 'dart:io';
 
 main() {
@@ -706,6 +737,11 @@ main() {
     badge: "งานที่ 2 - ข้อ 5",
     title: "05.dart — รับเลข 10 ค่า เรียงจากมากไปน้อย",
     description: "เก็บตัวเลข 10 ค่าลงใน List<int> แล้วใช้ .sort() ร่วมกับ .reversed และ .join(', ')",
+    output: `กรุณากรอกตัวเลขที่ 1: 10
+... (กรอกครบ 10 ตัว)
+กรุณากรอกตัวเลขที่ 10: 15
+-----------------------------------------
+เรียงจากมากไปน้อย: 90, 80, 70, 60, 50, 40, 30, 20, 15, 10`,
     code: `import 'dart:io';
 
 main() {
@@ -728,6 +764,10 @@ main() {
     badge: "ตัวอย่างในห้อง",
     title: "Week01.dart — final, const, List, Map, Data Types",
     description: "ตัวอย่างพื้นฐานตัวแปร ค่าคงที่ final vs const และโครงสร้าง List/Map",
+    output: `x = 100
+y = 200
+a = 110
+b = 20`,
     code: `main() {
   final int x = 100;
   print("x = $x");
@@ -745,6 +785,14 @@ main() {
     badge: "ตัวอย่างในห้อง",
     title: "Week02.dart — Operators, ??=, is, /, ~/, %",
     description: "ทดลองใช้ตัวดำเนินการ Null-aware ??=, ตรรกะ, Type test และหารแบบต่างๆ",
+    output: `num1 = 100 , num3 = 99
+true AND true :: true
+0 <= 9 <= 10 : true
+num1 is String : false
+num1 < num2 : false
+100 / 9 = 11.11111111111111
+100 % 9 = 1
+100 ~/ 9 = 11`,
     code: `main() {
   int num1 = 30, num2 = 9;
   num1 = 100;
@@ -767,6 +815,14 @@ main() {
     badge: "ตัวอย่างในห้อง",
     title: "Week02_if.dart — Loops, switch...case และ if...else",
     description: "รวมตัวอย่าง for...in, for, while, do...while, switch...case และ if...else if...else",
+    output: `3 +1 = 4
+5 +1 = 6
+11 +1 = 12
+55 +1 = 56
+27 +1 = 28
+0 +1 = 1
+Round 10
+Coke`,
     code: `main() {
   List<int> data = [3, 5, 11, 55, 27, 0];
   for (int value in data) {
@@ -801,6 +857,10 @@ main() {
     badge: "ตัวอย่างในห้อง",
     title: "InputOutput.dart — การรับค่า String และแปลงเป็น int",
     description: "เปรียบเทียบการบวก String (ต่อข้อความ) กับการแปลง int.parse() แล้วบวกเลขจริง",
+    output: `Enter Num1 : 10
+Enter Num2 : 20
+10 + 20 = 1020
+10 + 20 = 30`,
     code: `import 'dart:io';
 
 main() {

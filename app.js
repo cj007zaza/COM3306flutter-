@@ -903,6 +903,16 @@
             </div>
             <pre><code>${escapeHtml(lab.code)}</code></pre>
           </div>
+          ${
+            lab.output
+              ? `
+            <div class="lab-output-box">
+              <div class="lab-output-bar">ผลลัพธ์การทำงาน (Output)</div>
+              <pre class="code-surface expected-pre"><code>${escapeHtml(lab.output)}</code></pre>
+            </div>
+          `
+              : ""
+          }
         </article>
       `
       )
